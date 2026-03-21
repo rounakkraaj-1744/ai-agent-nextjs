@@ -8,7 +8,7 @@ export async function exportDocx(data: ExportData) {
             {
                 children: [
                     new Paragraph({
-                        text: 'PlanForge Report',
+                        text: 'Planner Report',
                         heading: HeadingLevel.HEADING_1,
                     }),
                     new Paragraph({
@@ -51,7 +51,7 @@ export async function exportDocx(data: ExportData) {
     return new Response(bytes, {
         headers: {
             'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-            'Content-Disposition': 'attachment; filename="planforge-report.docx"',
+            'Content-Disposition': 'attachment; filename="Planner-report.docx"',
         },
     });
 }

@@ -12,7 +12,7 @@ export async function exportPdf(data: ExportData) {
     const lineHeight = 7;
 
     pdf.setFontSize(24);
-    pdf.text("PlanForge Report", margin, yPosition);
+    pdf.text("Planner Report", margin, yPosition);
     yPosition += 15;
 
     pdf.setFontSize(12);
@@ -81,7 +81,7 @@ export async function exportPdf(data: ExportData) {
     return new Response(pdfBuffer, {
         headers: {
             "Content-Type": "application/pdf",
-            "Content-Disposition": 'attachment; filename="planforge-report.pdf"',
+            "Content-Disposition": 'attachment; filename="Planner-report.pdf"',
         },
     });
 }
