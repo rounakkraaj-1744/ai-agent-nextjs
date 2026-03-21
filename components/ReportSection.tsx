@@ -119,6 +119,42 @@ export default function ReportSection () {
     }
   };
 
+  const renderValue = (val: any) => {
+    if (Array.isArray(val)) {
+      return (
+        <ul className="list-disc list-outside pl-4 space-y-1 mt-1">
+          {val.map((item, idx) => (
+            <li key={idx} className="text-pf-navy/80 text-[14px]">
+              {typeof item === "object" && item !== null ? (
+                <div className="space-y-0.5">
+                  {Object.entries(item).map(([k, v]) => (
+                    <div key={k} className="text-[13px]">
+                      <span className="font-medium text-pf-navy">{k}</span>: {String(v)}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                String(item)
+              )}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    if (typeof val === "object" && val !== null) {
+      return (
+        <div className="space-y-1 pl-3 border-l border-pf-parchment-dark mt-1">
+          {Object.entries(val).map(([k, v]) => (
+            <div key={k} className="text-[13px]">
+              <span className="font-semibold text-pf-navy text-[13px]">{k}</span>: {String(v)}
+            </div>
+          ))}
+        </div>
+      );
+    }
+    return String(val);
+  };
+
   return (
     <div className="min-h-screen bg-pf-parchment">
       <header className="sticky top-0 z-30 bg-pf-navy text-white">
@@ -155,9 +191,9 @@ export default function ReportSection () {
             <div key={section.id} className={`relative bg-white rounded-2xl shadow-sm shadow-black/[0.03] border border-pf-parchment-dark p-6 sm:p-8 border-l-4 ${section.color} animate-fade-up transition-shadow duration-300 hover:shadow-md`}
               style={{ animationDelay: `${0.1 + i * 0.08}s` }} onMouseEnter={() => setHoveredSection(section.id)} onMouseLeave={() => setHoveredSection(null)} >
               {hoveredSection === section.id && (
-                <Button onClick={() => { setEditingSection(section); setEditInput(""); }} className="absolute top-4 right-4 flex items-center gap-1.5 text-xs text-pf-navy/40 hover:text-pf-indigo transition-colors duration-200 active:scale-[0.97]">
+                <Button onClick={() => { setEditingSection(section); setEditInput(""); }} variant="outline" size="sm" className="absolute top-4 right-4 flex items-center gap-1.5 text-xs text-zinc-800 dark:text-zinc-200 bg-white/95 dark:bg-zinc-950/95 border-zinc-200 dark:border-zinc-800 hover:text-pf-indigo transition-colors shadow-sm duration-200">
                   <Pencil className="w-3 h-3" />
-                  Edit this section
+                  <span>Edit this section</span>
                 </Button>
               )}
               <div className="flex items-center gap-2.5 mb-4">
@@ -172,7 +208,9 @@ export default function ReportSection () {
                     {Object.entries(section.content || {}).map(([key, val]) => (
                       <div key={key}>
                         <h4 className="font-semibold text-pf-navy text-[14px] mb-0.5">{key}</h4>
-                        <p className="text-pf-navy/70 text-[14px] leading-relaxed">{String(val)}</p>
+                        <div className="text-pf-navy/70 text-[14px] leading-relaxed">
+                          {renderValue(val)}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -205,7 +243,7 @@ export default function ReportSection () {
                     {Object.entries(editingSection.content || {}).map(([key, val]) => (
                       <div key={key}>
                         <span className="font-semibold text-pf-navy/70">{key}:</span>{" "}
-                        <span>{String(val)}</span>
+                        <span>{renderValue(val)}</span>
                       </div>
                     ))}
                   </div>
