@@ -129,7 +129,7 @@ export default function ReportSection () {
                 <div className="space-y-0.5">
                   {Object.entries(item).map(([k, v]) => (
                     <div key={k} className="text-[13px]">
-                      <span className="font-medium text-pf-navy">{k}</span>: {String(v)}
+                      <span className="font-medium text-pf-navy">{k}</span>: {renderValue(v)}
                     </div>
                   ))}
                 </div>
@@ -146,7 +146,7 @@ export default function ReportSection () {
         <div className="space-y-1 pl-3 border-l border-pf-parchment-dark mt-1">
           {Object.entries(val).map(([k, v]) => (
             <div key={k} className="text-[13px]">
-              <span className="font-semibold text-pf-navy text-[13px]">{k}</span>: {String(v)}
+              <span className="font-semibold text-pf-navy text-[13px]">{k}</span>: {renderValue(v)}
             </div>
           ))}
         </div>
@@ -163,11 +163,11 @@ export default function ReportSection () {
             Logo
           </div>
           <div className="flex items-center gap-2">
-            <Button onClick={() => handleExport("pdf")} disabled={!!isExporting} variant="outline" size="sm" className="text-white/80 hover:text-white border-white/10">
+            <Button onClick={() => handleExport("pdf")} disabled={!!isExporting} variant="outline" size="sm" className="text-black hover:text-neutral-700 border-white/10 font-bold">
               {isExporting === "pdf" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileText className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">Export PDF</span>
             </Button>
-            <Button onClick={() => handleExport("docx")} disabled={!!isExporting} variant="outline" size="sm" className="text-white/80 hover:text-white border-white/10">
+            <Button onClick={() => handleExport("docx")} disabled={!!isExporting} variant="outline" size="sm" className="text-black hover:text-neutral-700 border-white/10 font-bold">
               {isExporting === "docx" ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FileDown className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">Export DOCX</span>
             </Button>

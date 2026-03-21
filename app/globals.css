@@ -46,6 +46,16 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-pf-indigo: hsl(var(--pf-indigo));
+  --color-pf-violet: hsl(var(--pf-violet));
+  --color-pf-sky: hsl(var(--pf-sky));
+  --color-pf-parchment: hsl(var(--pf-parchment));
+  --color-pf-parchment-dark: hsl(var(--pf-parchment-dark));
+  --color-pf-navy: hsl(var(--pf-navy));
+  --color-pf-navy-light: hsl(var(--pf-navy-light));
+  --color-pf-emerald: hsl(var(--pf-emerald));
+  --color-pf-rose: hsl(var(--pf-rose));
+  --color-pf-amber: hsl(var(--pf-amber));
 }
 
 :root {
