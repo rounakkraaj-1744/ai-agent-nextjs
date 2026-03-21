@@ -15,3 +15,34 @@ export interface AgentStep {
     status: "pending" | "active" | "done";
     detail: string;
 }
+
+export interface ExportData {
+    goal: string;
+    planningAgent: {
+        title: string;
+        content: string;
+    };
+    insightAgent: {
+        title: string;
+        content: string;
+    };
+    executionAgent: {
+        title: string;
+        content: string;
+    };
+    format?: "docx" | "pdf";
+}
+
+
+export interface PlanSection {
+    title: string;
+    content: string;
+}
+
+export interface PlanReport {
+    goal: string;
+    planningAgent: PlanSection;
+    insightAgent: PlanSection;
+    executionAgent: PlanSection;
+    timestamp: string;
+}
