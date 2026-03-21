@@ -8,8 +8,9 @@ const groq = new Groq({
 
 export async function callPlanningAgent(problem: string): Promise<PlanSection> {
   const response = await groq.chat.completions.create({
-    model: 'mixtral-8x7b-32768',
+    model: 'llama-3.3-70b-versatile',
     max_tokens: 2048,
+    response_format: { type: 'json_object' },
     messages: [
       {
         role: 'user',
@@ -34,6 +35,7 @@ export async function callInsightAgent( problem: string, plan: PlanSection ): Pr
   const response = await groq.chat.completions.create({
     model: 'llama-3.3-70b-versatile',
     max_tokens: 2048,
+    response_format: { type: 'json_object' },
     messages: [
       {
         role: 'user',
@@ -59,8 +61,9 @@ export async function callInsightAgent( problem: string, plan: PlanSection ): Pr
 
 export async function callExecutionAgent( problem: string, plan: PlanSection, insights: PlanSection ): Promise<PlanSection> {
   const response = await groq.chat.completions.create({
-    model: 'mixtral-8x7b-32768',
+    model: 'llama-3.3-70b-versatile',
     max_tokens: 2048,
+    response_format: { type: 'json_object' },
     messages: [
       {
         role: 'user',

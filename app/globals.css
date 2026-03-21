@@ -81,6 +81,18 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+
+  /* AI Agent Specific theme variables - Sleek Minimalist */
+  --pf-indigo: 215 85% 55%; 
+  --pf-violet: 215 85% 55%;
+  --pf-sky: 215 85% 55%;
+  --pf-parchment: 210 20% 98%;
+  --pf-parchment-dark: 210 16% 93%;
+  --pf-navy: 220 40% 12%;
+  --pf-navy-light: 220 20% 25%;
+  --pf-emerald: 142 63% 40%;
+  --pf-rose: 346 80% 50%;
+  --pf-amber: 38 90% 50%;
 }
 
 .dark {
@@ -111,10 +123,21 @@
   --sidebar-foreground: oklch(0.985 0 0);
   --sidebar-primary: oklch(0.488 0.243 264.376);
   --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent: oklch(0.269 0.269 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+
+  --pf-indigo: 212 95% 62%;
+  --pf-violet: 212 95% 62%;
+  --pf-sky: 212 95% 62%;
+  --pf-parchment: 240 10% 4%;
+  --pf-parchment-dark: 240 10% 8%;
+  --pf-navy: 240 10% 4%;
+  --pf-navy-light: 240 6% 14%;
+  --pf-emerald: 142 70% 50%;
+  --pf-rose: 346 85% 58%;
+  --pf-amber: 42 95% 58%;
 }
 
 @layer base {

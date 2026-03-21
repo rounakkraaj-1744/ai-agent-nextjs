@@ -5,7 +5,7 @@ export interface Section {
     icon: string;
     title: string;
     color: string;
-    content: string;
+    content: string | Record<string, any>;
 }
 
 export interface AgentStep {

@@ -3,6 +3,7 @@ import { Check } from "lucide-react";
 import GradientMesh from "@/components/GradientMesh";
 import { useSearchParams, useRouter } from "next/navigation";
 import { LOG_ENTRIES, getSteps } from "@/lib/constants";
+import { Button } from "@/components/ui/button";
 
 export default function AgentProgess () {
   const router = useRouter ()
@@ -13,33 +14,87 @@ export default function AgentProgess () {
   const [logLines, setLogLines] = useState<string[]>([]);
   const steps = getSteps(activeIndex);
 
+  const [error, setError] = useState<string | null>(null);
+
   useEffect(() => {
+    let isMounted = true;
     const timers: ReturnType<typeof setTimeout>[] = [];
 
-    timers.push(setTimeout(() => { setActiveIndex(0); setProgress(8); }, 300));
-    timers.push(setTimeout(() => { setActiveIndex(1); setProgress(38); }, 2800));
-    timers.push(setTimeout(() => { setActiveIndex(2); setProgress(68); }, 5200));
-    timers.push(setTimeout(() => { setActiveIndex(3); setProgress(100); }, 7200));
-    timers.push(
-      setTimeout(
-        () => router.push(`/report?prompt=${encodeURIComponent(prompt)}`),
-        8200
-      )
-    );
+    timers.push(setTimeout(() => { if (isMounted) { setActiveIndex(0); setProgress(15); } }, 500));
+    timers.push(setTimeout(() => { if (isMounted) { setActiveIndex(1); setProgress(45); } }, 3500));
+    timers.push(setTimeout(() => { if (isMounted) { setActiveIndex(2); setProgress(75); } }, 7000));
+    timers.push(setTimeout(() => { if (isMounted) setProgress(90); }, 10000));
 
     LOG_ENTRIES.forEach((line, i) => {
       timers.push(setTimeout(() => {
-        setLogLines((prev) => [...prev.slice(-7), line]);
-      }, 500 + i * 600));
+        if (isMounted) setLogLines((prev) => [...prev.slice(-7), line]);
+      }, 800 + i * 800));
     });
 
-    return () => timers.forEach(clearTimeout);
+    const fetchReport = async () => {
+      try {
+        const res = await fetch("/api/agent", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ problem: prompt }),
+        });
+        if (!res.ok) throw new Error("Failed to call agent pipeline");
+        const data = await res.json();
+        
+        if (!isMounted) return;
+
+        const mappedSections = [
+          {
+            id: "planning",
+            icon: "🔍",
+            title: data.planningAgent.title || "Strategic Plan",
+            color: "border-l-pf-indigo",
+            content: data.planningAgent.content,
+          },
+          {
+            id: "insights",
+            icon: "💡",
+            title: data.insightAgent.title || "Key Insights",
+            color: "border-l-pf-emerald",
+            content: data.insightAgent.content,
+          },
+          {
+            id: "execution",
+            icon: "🗺️",
+            title: data.executionAgent.title || "Execution Roadmap",
+            color: "border-l-pf-rose",
+            content: data.executionAgent.content,
+          },
+        ];
+        localStorage.setItem("ai_agent_report", JSON.stringify(mappedSections));
+
+        setProgress(100);
+        setActiveIndex(3);
+
+        setTimeout(() => {
+          if (isMounted) {
+            router.push(`/report?prompt=${encodeURIComponent(prompt)}`);
+          }
+        }, 1200);
+
+      } catch (err: any) {
+        if (isMounted) {
+          console.error("Fetch error:", err);
+          setError(err.message || "Failed to generate plan. Please try again.");
+        }
+      }
+    };
+
+    fetchReport();
+
+    return () => {
+      isMounted = false;
+      timers.forEach(clearTimeout);
+    };
   }, [router, prompt]);
 
   return (
     <div className="dark relative min-h-screen bg-background text-foreground flex flex-col overflow-hidden">
-      <GradientMesh />
-
       <nav className="relative z-10 flex items-center px-6 py-5 md:px-12 font-bold text-2xl">
         Logo
       </nav>
@@ -50,24 +105,18 @@ export default function AgentProgess () {
         </p>
 
         <div className="relative mb-12 animate-fade-up" style={{ animationDelay: "0.1s" }}>
-          <svg width="160" height="160" viewBox="0 0 160 160" className="rotate-[-90deg]">
+          <svg width="160" height="160" viewBox="0 0 160 160" className="-rotate-90">
             <circle cx="80" cy="80" r="68" fill="none" stroke="hsl(var(--pf-navy-light))" strokeWidth="5" />
             <circle
               cx="80" cy="80" r="68"
               fill="none"
-              stroke="url(#progressGrad)"
+              stroke="hsl(var(--pf-indigo))"
               strokeWidth="5"
               strokeLinecap="round"
               strokeDasharray={`${2 * Math.PI * 68}`}
               strokeDashoffset={`${2 * Math.PI * 68 * (1 - progress / 100)}`}
               className="transition-[stroke-dashoffset] duration-700 ease-out"
             />
-            <defs>
-              <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(var(--pf-indigo))" />
-                <stop offset="100%" stopColor="hsl(var(--pf-violet))" />
-              </linearGradient>
-            </defs>
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <span className="text-3xl font-heading tabular-nums">{Math.round(progress)}%</span>
@@ -84,10 +133,10 @@ export default function AgentProgess () {
                 key={step.label}
                 className={`relative rounded-2xl p-4 transition-all duration-500 border ${
                   isActive
-                    ? "bg-[hsl(var(--pf-indigo))]/[0.08] border-[hsl(var(--pf-indigo))]/30 shadow-[0_0_30px_hsl(var(--pf-indigo)/0.15)]"
+                    ? "bg-[hsl(var(--pf-indigo))]/8 border-[hsl(var(--pf-indigo))]/30 shadow-[0_0_30px_hsl(var(--pf-indigo)/0.15)]"
                     : isDone
-                    ? "bg-[hsl(var(--pf-emerald))]/[0.05] border-[hsl(var(--pf-emerald))]/20"
-                    : "bg-white/[0.02] border-white/[0.06]"
+                    ? "bg-[hsl(var(--pf-emerald))]/5 border-[hsl(var(--pf-emerald))]/20"
+                    : "bg-white/2 border-white/6"
                 }`}
               >
                 <div className="flex items-center gap-2.5 mb-2">
@@ -97,7 +146,7 @@ export default function AgentProgess () {
                         ? "bg-[hsl(var(--pf-indigo))]/20 text-[hsl(var(--pf-indigo))]"
                         : isDone
                         ? "bg-[hsl(var(--pf-emerald))]/20 text-pf-emerald"
-                        : "bg-white/[0.05] text-muted-foreground"
+                        : "bg-white/5 text-muted-foreground"
                     }`}
                   >
                     {isDone ? <Check className="w-4 h-4" /> : step.icon}
@@ -125,7 +174,7 @@ export default function AgentProgess () {
         </div>
 
         <div className="w-full max-w-md animate-fade-up" style={{ animationDelay: "0.35s" }}>
-          <div className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-4 font-mono text-[11px] leading-5 h-[140px] overflow-hidden relative">
+          <div className="rounded-xl bg-white/3 border border-white/6 p-4 font-mono text-[11px] leading-5 h-[140px] overflow-hidden relative">
             <div className="absolute top-3 left-4 flex items-center gap-1.5 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-pf-emerald animate-pulse" />
               <span className="text-[10px] text-muted-foreground uppercase tracking-wider font-body">Agent Log</span>
@@ -144,9 +193,18 @@ export default function AgentProgess () {
                 </div>
               ))}
             </div>
-            <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-background/80 to-transparent pointer-events-none" />
+            <div className="absolute bottom-0 left-0 right-0 h-8 bg-linear-to-t from-background/80 to-transparent pointer-events-none" />
           </div>
         </div>
+        {error && (
+          <div className="absolute inset-0 bg-pf-navy/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="bg-slate-900 border border-pf-parchment-dark/20 text-white rounded-2xl shadow-2xl p-6 w-full max-w-sm text-center animate-fade-up">
+              <h2 className="text-xl font-heading mb-2 text-pf-rose">Generation Failed</h2>
+              <p className="text-sm text-muted-foreground mb-6">{error}</p>
+              <Button onClick={() => router.push("/")} className="w-full bg-tf-indigo hover:bg-tf-indigo/90">Back to Home</Button>
+            </div>
+          </div>
+        )}
       </main>
     </div>
   );

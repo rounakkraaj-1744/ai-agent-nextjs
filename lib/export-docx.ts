@@ -49,8 +49,7 @@ export async function exportDocx(data: ExportData) {
     const bytes = new Uint8Array(buffer);
     return new Response(bytes, {
         headers: {
-            'Content-Type':
-                'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'Content-Type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
             'Content-Disposition': 'attachment; filename="planforge-report.docx"',
         },
     });

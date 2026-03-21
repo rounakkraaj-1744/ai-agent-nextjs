@@ -15,13 +15,11 @@ export default function Home () {
   const handleGenerate = () => {
     if (!input.trim())
       return;
-    router.push("/progress");
+    router.push(`/progress?prompt=${encodeURIComponent(input.trim())}`);
   };
 
   return (
     <div className="dark relative min-h-screen bg-background text-foreground flex flex-col">
-      <GradientMesh />
-
       <nav className="relative z-10 flex items-center justify-between px-6 py-5 md:px-12">
         <span className="text-2xl font-bold">Logo</span>
         <div className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground">
@@ -34,7 +32,7 @@ export default function Home () {
         <div className="max-w-2xl w-full text-center animate-fade-up">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading tracking-tight leading-[1.1] mb-4">
             Transform any problem into an{" "}
-            <span className="bg-gradient-to-r from-pf-indigo to-pf-violet bg-clip-text text-transparent">
+            <span className="text-[hsl(var(--pf-indigo))]">
               actionable plan
             </span>
           </h1>
@@ -59,7 +57,7 @@ export default function Home () {
 
           <div className="flex flex-wrap gap-2 mt-5 justify-center animate-fade-up" style={{ animationDelay: "0.3s" }}>
             {EXAMPLES.map((ex) => (
-              <Button key={ex} onClick={() => setInput(ex)} className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors duration-200 active:scale-[0.97]">
+              <Button key={ex} onClick={() => setInput(ex)} variant="outline" className="px-3.5 py-1.5 rounded-full text-xs font-medium border border-white/10 bg-transparent text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors duration-200 active:scale-[0.97]">
                 {ex}
               </Button>
             ))}

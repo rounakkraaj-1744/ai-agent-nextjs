@@ -7,7 +7,7 @@ const groq = new Groq({
 
 export async function POST(request: Request) {
   try {
-    const { problem, section, currentContent } = await request.json();
+    const { problem, section, currentContent, instruction } = await request.json();
 
     if (!problem || !section || !currentContent) {
       return Response.json(
@@ -41,7 +41,9 @@ export async function POST(request: Request) {
                     Current Content:
                     ${currentContent}
 
-                    Please enhance and refine the above content based on the initial analysis. Provide the improved content only, without JSON formatting.`,
+                    ${instruction ? `User requests: ${instruction}` : ""}
+
+                    Please enhance and refine the content above based on requests. Provide updating only text, with no JSON envelope.`,
         },
       ],
     });
