@@ -37,9 +37,11 @@ export default function AgentProgess() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ problem: prompt }),
         });
-        if (!res.ok) 
-          throw new Error("Failed to call agent pipeline");
         const data = await res.json();
+        
+        if (!res.ok) {
+          throw new Error(data.error || "Failed to call agent pipeline");
+        }
 
         if (!isMounted) 
           return;

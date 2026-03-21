@@ -15,9 +15,10 @@ export async function POST(request: Request) {
     return Response.json(report);
   } 
   catch (error) {
-    console.error('[v0] Plan generation error:', error);
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    console.error('[API] Plan generation error:', errorMessage, error);
     return Response.json(
-      { error: 'Failed to generate plan' },
+      { error: `Failed to generate plan: ${errorMessage}` },
       { status: 500 }
     );
   }
