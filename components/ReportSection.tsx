@@ -188,7 +188,7 @@ export default function ReportSection () {
 
         <div className="space-y-6">
           {sections.map((section, i) => (
-            <div key={section.id} className={`relative bg-white rounded-2xl shadow-sm shadow-black/[0.03] border border-pf-parchment-dark p-6 sm:p-8 border-l-4 ${section.color} animate-fade-up transition-shadow duration-300 hover:shadow-md`}
+            <div key={section.id} className={`relative bg-white rounded-2xl shadow-sm shadow-black/3 border border-pf-parchment-dark p-6 sm:p-8 border-l-4 ${section.color} animate-fade-up transition-shadow duration-300 hover:shadow-md`}
               style={{ animationDelay: `${0.1 + i * 0.08}s` }} onMouseEnter={() => setHoveredSection(section.id)} onMouseLeave={() => setHoveredSection(null)} >
               {hoveredSection === section.id && (
                 <Button onClick={() => { setEditingSection(section); setEditInput(""); }} variant="outline" size="sm" className="absolute top-4 right-4 flex items-center gap-1.5 text-xs text-zinc-800 dark:text-zinc-200 bg-white/95 dark:bg-zinc-950/95 border-zinc-200 dark:border-zinc-800 hover:text-pf-indigo transition-colors shadow-sm duration-200">

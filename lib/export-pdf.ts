@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import { ExportData } from "@/lib/types"
+import { formatContent } from "@/lib/utils";
 
 export async function exportPdf(data: ExportData) {
     const pdf = new jsPDF();
@@ -30,7 +31,7 @@ export async function exportPdf(data: ExportData) {
 
     pdf.setFontSize(11);
     pdf.setFont("helvetica", "normal");
-    const planLines = pdf.splitTextToSize(data.planningAgent.content, maxWidth);
+    const planLines = pdf.splitTextToSize(await formatContent(data.planningAgent.content), maxWidth);
     planLines.forEach((line: string) => {
         if (yPosition > pageHeight - 20) {
             pdf.addPage();
@@ -48,7 +49,7 @@ export async function exportPdf(data: ExportData) {
 
     pdf.setFontSize(11);
     pdf.setFont("helvetica", "normal");
-    const insightLines = pdf.splitTextToSize(data.insightAgent.content, maxWidth);
+    const insightLines = pdf.splitTextToSize(await formatContent(data.insightAgent.content), maxWidth);
     insightLines.forEach((line: string) => {
         if (yPosition > pageHeight - 20) {
             pdf.addPage();
@@ -66,7 +67,7 @@ export async function exportPdf(data: ExportData) {
 
     pdf.setFontSize(11);
     pdf.setFont("helvetica", "normal");
-    const executionLines = pdf.splitTextToSize(data.executionAgent.content, maxWidth);
+    const executionLines = pdf.splitTextToSize(await formatContent(data.executionAgent.content), maxWidth);
     executionLines.forEach((line: string) => {
         if (yPosition > pageHeight - 20) {
             pdf.addPage();

@@ -1,5 +1,6 @@
 import { Document, Packer, Paragraph, HeadingLevel } from 'docx';
 import { ExportData } from "@/lib/types"
+import { formatContent } from './utils';
 
 export async function exportDocx(data: ExportData) {
     const doc = new Document({
@@ -20,7 +21,7 @@ export async function exportDocx(data: ExportData) {
                         spacing: { after: 200 },
                     }),
                     new Paragraph({
-                        text: data.planningAgent.content,
+                        text: await formatContent(data.planningAgent.content),
                         spacing: { after: 400 },
                     }),
                     new Paragraph({
@@ -29,7 +30,7 @@ export async function exportDocx(data: ExportData) {
                         spacing: { after: 200 },
                     }),
                     new Paragraph({
-                        text: data.insightAgent.content,
+                        text: await formatContent(data.insightAgent.content),
                         spacing: { after: 400 },
                     }),
                     new Paragraph({
@@ -38,7 +39,7 @@ export async function exportDocx(data: ExportData) {
                         spacing: { after: 200 },
                     }),
                     new Paragraph({
-                        text: data.executionAgent.content,
+                        text: await formatContent(data.executionAgent.content),
                     }),
                 ],
             },
