@@ -23,7 +23,7 @@ function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
 }
 
-function DialogOverlay({
+function DiaPlannerAIverlay({
   className,
   ...props
 }: DialogPrimitive.Backdrop.Props) {
@@ -49,7 +49,7 @@ function DialogContent({
 }) {
   return (
     <DialogPortal>
-      <DialogOverlay />
+      <DiaPlannerAIverlay />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
@@ -153,7 +153,7 @@ export {
   DialogDescription,
   DialogFooter,
   DialogHeader,
-  DialogOverlay,
+  DiaPlannerAIverlay,
   DialogPortal,
   DialogTitle,
   DialogTrigger,

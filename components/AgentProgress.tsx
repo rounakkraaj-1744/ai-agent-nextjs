@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
 import { Check } from "lucide-react";
-import GradientMesh from "@/components/GradientMesh";
 import { useSearchParams, useRouter } from "next/navigation";
 import { LOG_ENTRIES, getSteps } from "@/lib/constants";
 import { Button } from "@/components/ui/button";
 
-export default function AgentProgess () {
-  const router = useRouter ()
+export default function AgentProgess() {
+  const router = useRouter()
   const searchParams = useSearchParams();
   const prompt = searchParams.get("prompt") || "Your request";
   const [progress, setProgress] = useState(0);
@@ -38,10 +37,12 @@ export default function AgentProgess () {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ problem: prompt }),
         });
-        if (!res.ok) throw new Error("Failed to call agent pipeline");
+        if (!res.ok) 
+          throw new Error("Failed to call agent pipeline");
         const data = await res.json();
-        
-        if (!isMounted) return;
+
+        if (!isMounted) 
+          return;
 
         const mappedSections = [
           {
@@ -96,7 +97,7 @@ export default function AgentProgess () {
   return (
     <div className="dark relative min-h-screen bg-background text-foreground flex flex-col overflow-hidden">
       <nav className="relative z-10 flex items-center px-6 py-5 md:px-12 font-bold text-2xl">
-        Logo
+        PlannerAI
       </nav>
 
       <main className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pb-16">
@@ -131,23 +132,21 @@ export default function AgentProgess () {
             return (
               <div
                 key={step.label}
-                className={`relative rounded-2xl p-4 transition-all duration-500 border ${
-                  isActive
+                className={`relative rounded-2xl p-4 transition-all duration-500 border ${isActive
                     ? "bg-[hsl(var(--pf-indigo))]/8 border-[hsl(var(--pf-indigo))]/30 shadow-[0_0_30px_hsl(var(--pf-indigo)/0.15)]"
                     : isDone
-                    ? "bg-[hsl(var(--pf-emerald))]/5 border-[hsl(var(--pf-emerald))]/20"
-                    : "bg-white/2 border-white/6"
-                }`}
+                      ? "bg-[hsl(var(--pf-emerald))]/5 border-[hsl(var(--pf-emerald))]/20"
+                      : "bg-white/2 border-white/6"
+                  }`}
               >
                 <div className="flex items-center gap-2.5 mb-2">
                   <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-500 ${
-                      isActive
-                        ? "bg-[hsl(var(--pf-indigo))]/20 text-[hsl(var(--pf-indigo))]"
+                    className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors duration-500 ${isActive
+                        ? "bg-[hsl(var(--pf-indigo))]/20 text-pf-indigo"
                         : isDone
-                        ? "bg-[hsl(var(--pf-emerald))]/20 text-pf-emerald"
-                        : "bg-white/5 text-muted-foreground"
-                    }`}
+                          ? "bg-[hsl(var(--pf-emerald))]/20 text-pf-emerald"
+                          : "bg-white/5 text-muted-foreground"
+                      }`}
                   >
                     {isDone ? <Check className="w-4 h-4" /> : step.icon}
                   </div>
@@ -161,9 +160,9 @@ export default function AgentProgess () {
                 {isActive && (
                   <div className="mt-3 pl-[42px] flex items-center gap-2">
                     <div className="flex gap-1">
-                      <span className="w-1 h-1 rounded-full bg-[hsl(var(--pf-indigo))] typing-dot" />
-                      <span className="w-1 h-1 rounded-full bg-[hsl(var(--pf-indigo))] typing-dot" />
-                      <span className="w-1 h-1 rounded-full bg-[hsl(var(--pf-indigo))] typing-dot" />
+                      <span className="w-1 h-1 rounded-full bg-pf-indigo typing-dot" />
+                      <span className="w-1 h-1 rounded-full bg-pf-indigo typing-dot" />
+                      <span className="w-1 h-1 rounded-full bg-pf-indigo typing-dot" />
                     </div>
                     <span className="text-[11px] text-[hsl(var(--pf-indigo))]/70">{step.detail}</span>
                   </div>

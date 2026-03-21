@@ -4,11 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import GradientMesh from "@/components/GradientMesh";
 import { Textarea } from "@/components/ui/textarea";
 import { EXAMPLES } from "@/lib/constants";
 
-export default function Home () {
+export default function Home() {
   const [input, setInput] = useState("");
   const router = useRouter();
 
@@ -21,10 +20,10 @@ export default function Home () {
   return (
     <div className="dark relative min-h-screen bg-background text-foreground flex flex-col">
       <nav className="relative z-10 flex items-center justify-between px-6 py-5 md:px-12">
-        <span className="text-2xl font-bold">Logo</span>
+        <span className="text-2xl font-bold">PlannerAI</span>
         <div className="hidden sm:flex items-center gap-1 text-sm text-muted-foreground">
           <span className="w-2 h-2 rounded-full bg-pf-emerald inline-block" />
-          AI Agents Online
+
         </div>
       </nav>
 
@@ -32,7 +31,7 @@ export default function Home () {
         <div className="max-w-2xl w-full text-center animate-fade-up">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading tracking-tight leading-[1.1] mb-4">
             Transform any problem into an{" "}
-            <span className="text-[hsl(var(--pf-indigo))]">
+            <span className="text-pf-indigo">
               actionable plan
             </span>
           </h1>
